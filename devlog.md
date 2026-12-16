@@ -22,3 +22,5 @@
 > The garden light worked for some switch settings and failed for others. I added a check for every row and made failed rows clickable so I could see where the signal went.
 
 > I used one light for the sum and another for the carry. When both inputs are on, the bottom light is worth two and the top light is off.
+
+> I checked 15 + 1 because it needs a fifth digit. The four places on the right all show zero. The carry on the left holds the entire answer.

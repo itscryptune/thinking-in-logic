@@ -21,3 +21,22 @@ export const range = (count) => Array.from({ length: count }, (_, index) => inde
 export function half(a, b) {
   return [a ^ b, a & b]
 }
+export function full(a, b, carryIn) {
+  const [partial, first] = half(a, b)
+  const [sum, second] = half(partial, carryIn)
+  return [sum, first | second, partial, first, second]
+}
+export function add(a, b) {
+  const cols = []
+  let carry = 0,
+    total = 0
+  for (let place = 0; place < 4; place++) {
+    const left = (a >> place) & 1
+    const right = (b >> place) & 1
+    const result = full(left, right, carry)
+    cols.push([left, right, carry, ...result])
+    total += result[0] << place
+    carry = result[1]
+  }
+  return { cols, total: total + 16 * carry }
+}

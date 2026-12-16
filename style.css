@@ -297,3 +297,34 @@ footer {
     transition: none !important;
   }
 }
+.worked {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  max-width: 340px;
+  margin: 22px auto;
+  font: 18px var(--m);
+  text-align: center;
+}
+.worked > * {
+  padding: 7px;
+}
+.worked span {
+  text-align: left;
+}
+.worked > *:nth-last-child(-n + 4) {
+  border-top: 1px solid;
+}
+.worked .current {
+  background: #e9f5ef;
+  color: var(--b);
+}
+.worked > *:nth-child(-n + 8) {
+  font-size: 15px;
+  color: var(--g);
+}
+@media (min-width: 681px) {
+  .reference {
+    grid-template-columns: 1fr 180px;
+    gap: 8px;
+  }
+}
