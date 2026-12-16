@@ -96,3 +96,92 @@ button:disabled {
   opacity: 0.45;
   cursor: default;
 }
+:focus-visible {
+  outline: 3px solid #dd8210;
+  outline-offset: 3px;
+}
+.link {
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  color: var(--g);
+  text-underline-offset: 4px;
+}
+.link:hover {
+  text-decoration: underline;
+}
+figure {
+  margin: 24px 0 16px;
+}
+.paper {
+  padding: 6px 0;
+}
+.bar {
+  color: var(--g);
+  font-size: 13px;
+  margin-top: 10px;
+}
+#sStart {
+  padding-top: 16px;
+  border: 0;
+}
+.loop svg {
+  max-width: 530px;
+}
+.loop figure {
+  margin: 12px auto;
+}
+.loop .bar {
+  max-width: 530px;
+  margin: auto;
+}
+#s10 .paper {
+  border: 1px solid var(--l);
+}
+svg {
+  display: block;
+  width: 100%;
+  max-width: 670px;
+  margin: auto;
+  overflow: visible;
+}
+svg text {
+  font:
+    16px system-ui,
+    sans-serif;
+  fill: var(--i);
+  text-anchor: middle;
+}
+svg [role='button'],
+svg [role='switch'] {
+  cursor: pointer;
+}
+svg g:focus {
+  outline: none;
+}
+svg g:focus-visible .hit {
+  stroke: var(--b);
+  stroke-dasharray: 4;
+}
+.trace {
+  fill: none;
+  stroke: #858981;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke 0.14s;
+}
+.live {
+  stroke: var(--b);
+}
+.device {
+  stroke: var(--i);
+  stroke-width: 2.6;
+  fill: var(--p);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  align-items: center;
+  gap: 20px;
+}
