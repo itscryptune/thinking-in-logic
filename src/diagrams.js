@@ -130,4 +130,23 @@ function circuit(i, g, out = op(g, ...bits(i)), label = 'OUT') {
     500
   )
 }
-export { text, path, dot, svg, group, sw, lamp, gate, loop, circuit }
+function compare(i, g, h) {
+  let [a, b] = bits(i)
+  return svg(
+    path('M95 77H175V51H271M175 77V191H271', a) +
+      path('M95 199H218V87H271M218 199V227H271', b) +
+      dot(175, 77, a) +
+      dot(218, 199, b) +
+      sw(56, 77, a) +
+      sw(56, 199, b, 'B') +
+      [g, h]
+        .map((t, j) => {
+          let v = op(t, a, b),
+            y = 69 + j * 140
+          return path('M340 ' + y + 'H444', v) + gate(300, y, t) + lamp(471, y, v, t)
+        })
+        .join(''),
+    282
+  )
+}
+export { text, path, dot, svg, group, sw, lamp, gate, loop, circuit, compare }

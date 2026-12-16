@@ -14,3 +14,5 @@
 > I left A closed and B open in both diagrams. That was enough to show the difference. The current can get around B in parallel, but it stops at B in series.
 
 > At first the AND gate only had a bulb. I added a row for each setting so I could see what happened on the previous click too.
+
+> Putting the bulbs next to each other made the difference easier to spot. OR and XOR agree until both switches are on.
