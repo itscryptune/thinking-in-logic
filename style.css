@@ -33,3 +33,66 @@ header {
   position: relative;
   margin: 56px 0 20px;
 }
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.032em;
+  font-weight: 650;
+}
+h1 {
+  font-size: clamp(24px, 5vw, 38px);
+  margin: 0;
+}
+h2 {
+  font-size: 26px;
+  margin: 0 0 14px;
+}
+h3 {
+  font-size: 21px;
+  margin-top: 34px;
+}
+p {
+  margin: 14px 0;
+}
+section {
+  padding: 38px 0;
+  border-top: 1px solid var(--l);
+}
+a,
+.blue {
+  color: var(--b);
+}
+small,
+.bar,
+button,
+select,
+footer {
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+}
+.mono {
+  font: 15px/1.6 var(--m);
+}
+button,
+select {
+  border: 1px solid #93968e;
+  color: inherit;
+  background: var(--p);
+  padding: 9px 13px;
+  border-radius: 3px;
+  cursor: pointer;
+  max-width: 100%;
+}
+button:hover,
+select:hover,
+.sel {
+  color: var(--b);
+  border-color: var(--b);
+  background: #e9f5ef;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

@@ -6,3 +6,5 @@
 > Set up the workspace. initialized git and created gitignore and gitattribute files. 
 
 > I started with the question about adding two numbers. The page just has the heading, the question and some space for the circuit.
+
+> I used a button and an On or Off label first. I kept the label when I added colour so the switch still makes sense without it.
