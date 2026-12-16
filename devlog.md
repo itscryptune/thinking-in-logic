@@ -18,3 +18,5 @@
 > Putting the bulbs next to each other made the difference easier to spot. OR and XOR agree until both switches are on.
 
 > At 00, AND, OR and XOR all give the same answer. I made the box ask for another setting when the evidence still fits several gates.
+
+> The garden light worked for some switch settings and failed for others. I added a check for every row and made failed rows clickable so I could see where the signal went.
