@@ -1,4 +1,4 @@
-import { range } from './logic.js'
+import { bits, range } from './logic.js'
 
 const text = (x, y, t, c = '', size = 16) =>
   '<text x="' +
@@ -64,15 +64,29 @@ function contact(x, y, k, v, live) {
 ${text(0, 31, k + (v ? ' closed' : ' open'), color, 18)}</g>`
   )
 }
-function loop(i) {
-  const lit = i
+function loop(i, parallel, single = false) {
+  let [a, b] = bits(i),
+    lit = single ? i : parallel ? a | b : a & b
   let d = path('M52 145V94H105M375 94H438V145M438 195V227H52V161', lit)
   d +=
     path('M30 145H74M40 161H64', lit) +
     text(16, 150, '+') +
     text(16, 168, '−') +
     text(95, 177, 'Cell')
-  d += path('M105 94H208M272 94H375', lit) + contact(240, 94, 'A', i, lit)
+  if (single) d += path('M105 94H208M272 94H375', lit) + contact(240, 94, 'A', i, lit)
+  else if (parallel) {
+    d +=
+      path('M105 94V46H208M272 46H375V94', a) + path('M105 94V150H208M272 150H375V94', b)
+    d +=
+      dot(105, 94, lit) +
+      dot(375, 94, lit) +
+      contact(240, 46, 'A', a, a) +
+      contact(240, 150, 'B', b, b)
+  } else
+    d +=
+      path('M105 94H130M194 94H286M350 94H375', lit) +
+      contact(162, 94, 'A', a, lit) +
+      contact(318, 94, 'B', b, lit)
   d +=
     group(
       438,
@@ -81,6 +95,6 @@ function loop(i) {
         (lit ? '#ffda48' : 'white') +
         '"/><path class="device" d="M-17 -17L17 17M-17 17L17 -17"/>'
     ) + text(378, 177, lit ? 'On' : 'Off', '', 18)
-  return svg(group(0, -44, d), 201, 490)
+  return parallel ? svg(d, 245, 490) : svg(group(0, -44, d), 201, 490)
 }
 export { loop }
