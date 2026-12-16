@@ -1,0 +1,35 @@
+:root {
+  --p: white;
+  --b: #126852;
+  --i: #202222;
+  --g: #626767;
+  --l: #e2e5e4;
+  --m: Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: white;
+}
+body {
+  margin: 0 auto;
+  width: min(710px, 90%);
+  font:
+    17px/1.62 system-ui,
+    sans-serif;
+  color: var(--i);
+}
+header,
+footer,
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+header {
+  position: relative;
+  margin: 56px 0 20px;
+}
