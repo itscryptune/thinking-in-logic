@@ -18,3 +18,6 @@ export function op(gate, a, b) {
 export const bits = (number, width = 2) =>
   number.toString(2).padStart(width, '0').split('').map(Number)
 export const range = (count) => Array.from({ length: count }, (_, index) => index)
+export function half(a, b) {
+  return [a ^ b, a & b]
+}

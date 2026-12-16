@@ -20,3 +20,5 @@
 > At 00, AND, OR and XOR all give the same answer. I made the box ask for another setting when the evidence still fits several gates.
 
 > The garden light worked for some switch settings and failed for others. I added a check for every row and made failed rows clickable so I could see where the signal went.
+
+> I used one light for the sum and another for the carry. When both inputs are on, the bottom light is worth two and the top light is off.
