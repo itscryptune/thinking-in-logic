@@ -16,3 +16,5 @@
 > At first the AND gate only had a bulb. I added a row for each setting so I could see what happened on the previous click too.
 
 > Putting the bulbs next to each other made the difference easier to spot. OR and XOR agree until both switches are on.
+
+> At 00, AND, OR and XOR all give the same answer. I made the box ask for another setting when the evidence still fits several gates.

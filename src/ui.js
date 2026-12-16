@@ -4,6 +4,16 @@ const $ = (s) => document.querySelector(s),
   book = $('#book')
 const btn = (k, t, c = '') =>
   '<button data-k="' + k + '" class="' + c + '">' + t + '</button>'
+const sel = (k, arr, v) =>
+  '<select aria-label="' +
+  k +
+  '" data-k="' +
+  k +
+  '">' +
+  arr
+    .map((t) => '<option ' + (t === v ? 'selected' : '') + '>' + t + '</option>')
+    .join('') +
+  '</select>'
 function table(n, headers, row, current) {
   const line = (a) => a.map((v) => '<span>' + v + '</span>').join('')
   return (
@@ -79,4 +89,4 @@ const change = (s, k, n = 2) => {
   if (/^r\d+$/.test(k)) s.i = +k.slice(1)
   else if ('ABC'.includes(k)) s.i ^= 1 << (n - 1 - 'ABC'.indexOf(k))
 }
-export { btn, table, section, mount, fig, note, change }
+export { btn, sel, table, section, mount, fig, note, change }

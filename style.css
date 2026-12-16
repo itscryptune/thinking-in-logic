@@ -221,3 +221,16 @@ details {
   margin: 18px auto;
   max-width: 100%;
 }
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 14px 0;
+}
+.primary,
+.on {
+  background: var(--b);
+  border-color: var(--b);
+  color: white;
+}
