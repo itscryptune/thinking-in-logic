@@ -1,7 +1,27 @@
+import { bits, range } from './logic.js'
+
 const $ = (s) => document.querySelector(s),
   book = $('#book')
 const btn = (k, t, c = '') =>
   '<button data-k="' + k + '" class="' + c + '">' + t + '</button>'
+function table(n, headers, row, current) {
+  const line = (a) => a.map((v) => '<span>' + v + '</span>').join('')
+  return (
+    '<div class="table"><div class="tr">' +
+    line(headers) +
+    '</div>' +
+    range(2 ** n)
+      .map((i) =>
+        btn(
+          'r' + i,
+          line([...bits(i, n), ...row(i)]),
+          'tr ' + (i === current ? 'sel' : '')
+        )
+      )
+      .join('') +
+    '</div>'
+  )
+}
 function section(id, title, copy) {
   let el = document.createElement(id ? 'section' : 'div')
   el.id = 's' + id
@@ -59,4 +79,4 @@ const change = (s, k, n = 2) => {
   if (/^r\d+$/.test(k)) s.i = +k.slice(1)
   else if ('ABC'.includes(k)) s.i ^= 1 << (n - 1 - 'ABC'.indexOf(k))
 }
-export { section, mount, fig, note, change }
+export { btn, table, section, mount, fig, note, change }

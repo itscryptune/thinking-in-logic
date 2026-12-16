@@ -185,3 +185,39 @@ svg g:focus-visible .hit {
   align-items: center;
   gap: 20px;
 }
+.table {
+  background: var(--p);
+  padding: 6px;
+}
+.tr {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: 100%;
+  text-align: center;
+  padding: 9px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--l);
+  font: 15px var(--m);
+  border-radius: 0;
+}
+.tr.sel {
+  box-shadow: inset 3px 0 var(--b);
+}
+.tr span:last-child {
+  font-weight: bold;
+}
+.note {
+  color: #354640;
+  font-size: 16px;
+  min-height: 28px;
+}
+summary {
+  cursor: pointer;
+  color: var(--b);
+  font-size: 16px;
+}
+details {
+  margin: 18px auto;
+  max-width: 100%;
+}

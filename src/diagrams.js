@@ -1,4 +1,4 @@
-import { bits, range } from './logic.js'
+import { op, bits, range } from './logic.js'
 
 const text = (x, y, t, c = '', size = 16) =>
   '<text x="' +
@@ -51,6 +51,25 @@ function lamp(x, y, v, name = 'OUT') {
     }</g>` + text(0, 60, name + ' ' + v, '', 17)
   )
 }
+function gate(x, y, g) {
+  let shape =
+    g === 'NOT'
+      ? '<path d="M-40 -32L24 0L-40 32Z"/><circle cx="32" r="8"/>'
+      : g === 'OR' || g === 'XOR'
+        ? '<path d="M-44 -33Q12 -36 40 0Q12 36 -44 33Q-20 0 -44 -33Z"/>' +
+          (g === 'XOR' ? '<path d="M-53 -33Q-29 0 -53 33" fill="none"/>' : '')
+        : g === 'AND'
+          ? '<path d="M-40 -33H7A33 33 0 0 1 7 33H-40Z"/>'
+          : '<rect x="-40" y="-29" width="80" height="58" rx="3"/>'
+  return group(
+    x,
+    y,
+    '<g class="device">' +
+      shape +
+      '</g>' +
+      text(g === 'NOT' ? -14 : -4, 5, g, '', g === 'NOT' ? 12 : 15)
+  )
+}
 function contact(x, y, k, v, live) {
   let color = live ? 'var(--b)' : '#383b3a'
   return group(
@@ -97,4 +116,18 @@ function loop(i, parallel, single = false) {
     ) + text(378, 177, lit ? 'On' : 'Off', '', 18)
   return parallel ? svg(d, 245, 490) : svg(group(0, -44, d), 201, 490)
 }
-export { loop }
+function circuit(i, g, out = op(g, ...bits(i)), label = 'OUT') {
+  let [a, b] = bits(i)
+  return svg(
+    path('M105 60H162V97H211', a) +
+      path('M105 170H162V133H211', b) +
+      path('M280 115H404', out) +
+      sw(66, 60, a) +
+      sw(66, 170, b, 'B') +
+      gate(240, 115, g) +
+      lamp(431, 115, out, label),
+    230,
+    500
+  )
+}
+export { text, path, dot, svg, group, sw, lamp, gate, loop, circuit }
