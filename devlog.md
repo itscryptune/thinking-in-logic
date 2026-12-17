@@ -24,3 +24,5 @@
 > I used one light for the sum and another for the carry. When both inputs are on, the bottom light is worth two and the top light is off.
 
 > I checked 15 + 1 because it needs a fifth digit. The four places on the right all show zero. The carry on the left holds the entire answer.
+
+> I checked the output with two buttons before drawing the wires. Once I could drag a gate around, I made one drag count as one undo.
