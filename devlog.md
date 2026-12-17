@@ -28,3 +28,5 @@
 > I checked the output with two buttons before drawing the wires. Once I could drag a gate around, I made one drag count as one undo.
 
 > I checked what happens when a link describes an AND gate with one pin. A maximum of two pins was too loose, so the loader now checks the exact count for each part.
+
+> I created the README.md
