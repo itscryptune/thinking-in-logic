@@ -26,3 +26,5 @@
 > I checked 15 + 1 because it needs a fifth digit. The four places on the right all show zero. The carry on the left holds the entire answer.
 
 > I checked the output with two buttons before drawing the wires. Once I could drag a gate around, I made one drag count as one undo.
+
+> I checked what happens when a link describes an AND gate with one pin. A maximum of two pins was too loose, so the loader now checks the exact count for each part.
